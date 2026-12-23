@@ -217,11 +217,10 @@ document.querySelectorAll(".langs button").forEach(b => b.addEventListener("clic
   setLang(b.dataset.lang);
   /* הצלבה קצרה — מרככת את הרגע שבו עשרות צמתים מתחלפים בבת אחת */
   if (!prefersReducedMotion()) {
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      el.classList.remove("tf-swap");
-      void el.offsetWidth;              /* מאלץ reflow כדי שהאנימציה תרוץ שוב */
-      el.classList.add("tf-swap");
-    });
+    const texts = document.querySelectorAll("[data-i18n]");
+    texts.forEach(el => el.classList.remove("tf-swap"));
+    void document.body.offsetWidth;     /* reflow אחד לכולם — כדי שהאנימציה תרוץ שוב */
+    texts.forEach(el => el.classList.add("tf-swap"));
   }
 }));
 setLang(localStorage.getItem("tapfix-lang") || "he");
