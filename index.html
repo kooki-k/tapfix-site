@@ -49,6 +49,76 @@
 
   footer { text-align: center; padding: 36px 20px 44px; color: var(--muted); font-size: 13px; }
   footer a { color: var(--blue); text-decoration: none; margin: 0 8px; }
+
+  /* ===== שפת התנועה — אותם טוקנים כמו באפליקציות (EZMotion / EzMotion) ===== */
+  :root {
+    --ez-fast: 150ms;
+    --ez-mid: 260ms;
+    --ez-reveal: 620ms;
+    --ez-hero: 700ms;
+    --ez-out: cubic-bezier(0.16, 1, 0.3, 1);   /* האטה נקייה, בלי overshoot */
+  }
+  html { scroll-behavior: smooth; }
+
+  /* משוב מגע — כל לחיצה מקבלת תשובה תוך פריים אחד.
+     הא-סימטריה (ירידה מהירה, עלייה איטית) היא מה שגורם לזה להרגיש פיזי. */
+  .badge-soon, .tech-cta a, .langs button, footer a {
+    transition: transform var(--ez-mid) var(--ez-out),
+                box-shadow var(--ez-mid) var(--ez-out),
+                background-color var(--ez-mid) var(--ez-out),
+                border-color var(--ez-mid) var(--ez-out),
+                color var(--ez-mid) var(--ez-out),
+                opacity var(--ez-mid) var(--ez-out);
+    -webkit-tap-highlight-color: transparent;   /* מבטל את ריבוע המגע האפור בספארי */
+  }
+  .badge-soon:hover, .tech-cta a:hover { transform: translateY(-2px); }
+  .badge-soon:active, .tech-cta a:active, .langs button:active {
+    transform: scale(0.97);
+    opacity: 0.92;
+    transition-duration: var(--ez-fast);
+  }
+  .langs button:hover { border-color: var(--blue); }
+  .card { transition: transform var(--ez-mid) var(--ez-out), box-shadow var(--ez-mid) var(--ez-out); }
+  .card:hover { transform: translateY(-3px); }
+
+  /* כניסת ה-Hero — CSS טהור, בלי JS, כדי שלא ייווצר חלון שבו הטקסט מוסתר */
+  .hero h1, .hero p, .hero .badge-soon, .hero .badge-android, .hero .regions {
+    animation: tf-rise var(--ez-hero) var(--ez-out) both;
+  }
+  .hero p { animation-delay: 70ms; }
+  .hero .badge-soon { animation-delay: 140ms; }
+  .hero .badge-android { animation-delay: 210ms; }
+  .hero .regions { animation-delay: 280ms; }
+  @keyframes tf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* חשיפה בגלילה. translateY בלבד — ציר X היה מתהפך בין RTL ל-LTR.
+     ה-class נוסף ע"י JS, כך שבלי JS התוכן פשוט מוצג כרגיל. */
+  .tf-reveal { opacity: 0; transform: translateY(18px); }
+  .tf-reveal.tf-in {
+    opacity: 1; transform: none;
+    transition: opacity var(--ez-reveal) var(--ez-out), transform var(--ez-reveal) var(--ez-out);
+  }
+
+  /* החלפת שפה — הצלבה קצרה במקום החלפה חדה של עשרות צמתים.
+     בלי fill-mode: אם האנימציה לא רצה, ה-opacity נשאר 1. */
+  .tf-swap { animation: tf-fade var(--ez-mid) var(--ez-out); }
+  @keyframes tf-fade { from { opacity: 0.35; } to { opacity: 1; } }
+
+  /* פרלקסה על ה-Hero — התוכן נגרר מעט עם הגלילה ודוהה החוצה (סגנון apple.com).
+     transform+opacity בלבד — לא מייצר reflow. */
+  .hero > * { will-change: transform, opacity; }
+
+  /* צמצום תנועה — מתג קשיח, לא עמעום. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .tf-reveal { opacity: 1 !important; transform: none !important; }
+    .badge-soon:hover, .tech-cta a:hover, .card:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -88,7 +158,7 @@
       <div class="feature"><span>⭐</span><span data-i18n="f1">טכנאים מדורגים על ידי לקוחות אמיתיים</span></div>
       <div class="feature"><span>🆓</span><span data-i18n="f2">חינם לחלוטין ללקוחות</span></div>
       <div class="feature"><span>🌐</span><span data-i18n="f3">עברית · ערבית · רוסית · אנגלית</span></div>
-      <div class="feature"><span>🔒</span><span data-i18n="f4">הטלפון שלכם נחשף רק לטכנאי שלוקח את העבודה</span></div>
+      <div class="feature"><span>🔒</span><span data-i18n="f4">הטלפון מועבר לטכנאי שלוקח את העבודה</span></div>
     </div>
   </section>
 
@@ -96,7 +166,7 @@
     <div class="tech-cta">
       <h2 data-i18n="techTitle">🛠️ טכנאי? בעל מקצוע?</h2>
       <p data-i18n="techSub">הצטרפו כטכנאים מייסדים וקבלו קרדיטים מתנה — עבודות באזור שלכם, ישר לטלפון</p>
-      <a id="techBtn" href="mailto:kh.buznez@gmail.com?subject=TapFix%20-%20%D7%98%D7%9B%D7%A0%D7%90%D7%99%20%D7%9E%D7%99%D7%99%D7%A1%D7%93" data-i18n="techBtn">דברו איתנו ›</a>
+      <a id="techBtn" href="https://wa.me/972549696545?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%91%D7%A2%D7%9C%20%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C-TapFix%20%D7%9B%D7%98%D7%9B%D7%A0%D7%90%D7%99%20%D7%9E%D7%99%D7%99%D7%A1%D7%93" data-i18n="techBtn">דברו איתנו ›</a>
     </div>
   </section>
 </div>
@@ -112,13 +182,13 @@
 <script>
 /* ⚙️ CONFIG — لما يوصل الرابط والرقم، عبّي هدول السطرين بس وكل الأزرار بتشتغل لحالها: */
 const APP_STORE_URL = "";      /* مثال: "https://apps.apple.com/il/app/tapfix/id0000000000" */
-const WHATSAPP_NUMBER = "";    /* صيغة دولية بدون + ، مثال: "972501234567" */
+const WHATSAPP_NUMBER = "972549696545";    /* صيغة دولية بدون + ، مثال: "972501234567" */
 
 const T = {
-  he: { dir:"rtl", heroTitle:"צלמו את הבעיה —<br>הטכנאי הטוב באזור חוזר אליכם", heroSub:"בלי לחפש המלצות. בלי עשרים טלפונים. בחינם.", soon:"📲 בקרוב ב-App Store", android:"Android — בהמשך הדרך", regions:"עכו · חיפה · נצרת והסביבה", howTitle:"איך זה עובד?", s1t:"מצלמים", s1p:"מצלמים את התקלה — נזילה, קצר, מזגן — עד 5 תמונות", s2t:"שולחים בחינם", s2p:"ממלאים כמה פרטים ושולחים. הבקשה מגיעה לטכנאים באזורכם", s3t:"הטכנאי מתקשר", s3p:"הטכנאי המתאים חוזר אליכם ישירות — המחיר והמועד ביניכם", whyTitle:"למה TapFix?", f1:"טכנאים מדורגים על ידי לקוחות אמיתיים", f2:"חינם לחלוטין ללקוחות", f3:"עברית · ערבית · רוסית · אנגלית", f4:"הטלפון שלכם נחשף רק לטכנאי שלוקח את העבודה", techTitle:"🛠️ טכנאי? בעל מקצוע?", techSub:"הצטרפו כטכנאים מייסדים וקבלו קרדיטים מתנה — עבודות באזור שלכם, ישר לטלפון", techBtn:"דברו איתנו ›", privacy:"מדיניות פרטיות", contact:"צרו קשר", download:"הורידו עכשיו ב-App Store", techWa:"שלום, אני בעל מקצוע ואשמח להצטרף ל-TapFix כטכנאי מייסד" },
-  ar: { dir:"rtl", heroTitle:"صوّروا العطل —<br>أفضل فنّي بالمنطقة بيرجعلكم", heroSub:"بدون البحث عن توصيات. بدون عشرين مكالمة. مجانًا.", soon:"📲 قريبًا على App Store", android:"Android — لاحقًا", regions:"عكا · حيفا · الناصرة والمنطقة", howTitle:"كيف بيشتغل؟", s1t:"صوّروا", s1p:"صوّروا العطل — تسريب، كهرباء، مكيّف — حتى 5 صور", s2t:"أرسلوا مجانًا", s2p:"عبّوا كم تفصيل وأرسلوا. الطلب بيوصل للفنّيين بمنطقتكم", s3t:"الفنّي بيتصل", s3p:"الفنّي المناسب بيرجعلكم مباشرة — السعر والموعد بينكم", whyTitle:"ليش TapFix؟", f1:"فنّيون مقيّمون من زبائن حقيقيين", f2:"مجاني تمامًا للزبائن", f3:"عربي · عبري · روسي · إنجليزي", f4:"تلفونكم بينكشف بس للفنّي اللي بياخد الشغلة", techTitle:"🛠️ فنّي؟ صاحب مهنة؟", techSub:"انضموا كفنّيين مؤسسين واحصلوا على رصيد هدية — شغل بمنطقتكم مباشرة على التلفون", techBtn:"احكوا معنا ›", privacy:"سياسة الخصوصية", contact:"تواصلوا معنا", download:"نزّلوا الآن من الـApp Store", techWa:"مرحبا، أنا فنّي وحابب أنضم لـTapFix كفنّي مؤسس" },
-  en: { dir:"ltr", heroTitle:"Snap the problem —<br>the best local technician calls you back", heroSub:"No hunting for recommendations. No twenty phone calls. Free.", soon:"📲 Coming soon to the App Store", android:"Android — later on", regions:"Acre · Haifa · Nazareth & area", howTitle:"How it works", s1t:"Snap", s1p:"Photograph the problem — a leak, a short, an A/C — up to 5 photos", s2t:"Send for free", s2p:"Fill in a few details and send. Your request reaches technicians nearby", s3t:"The technician calls", s3p:"The right technician contacts you directly — price and timing are between you", whyTitle:"Why TapFix?", f1:"Technicians rated by real customers", f2:"Completely free for customers", f3:"Hebrew · Arabic · Russian · English", f4:"Your phone number is revealed only to the technician who takes the job", techTitle:"🛠️ Technician? Pro?", techSub:"Join as a founding technician and get bonus credits — jobs in your area, straight to your phone", techBtn:"Talk to us ›", privacy:"Privacy Policy", contact:"Contact", download:"Download on the App Store", techWa:"Hi, I'm a technician and I'd like to join TapFix as a founding technician" },
-  ru: { dir:"ltr", heroTitle:"Сфотографируйте проблему —<br>лучший мастер района вам перезвонит", heroSub:"Без поиска рекомендаций. Без двадцати звонков. Бесплатно.", soon:"📲 Скоро в App Store", android:"Android — позже", regions:"Акко · Хайфа · Назарет и окрестности", howTitle:"Как это работает", s1t:"Сфотографируйте", s1p:"Снимите неисправность — протечку, замыкание, кондиционер — до 5 фото", s2t:"Отправьте бесплатно", s2p:"Заполните пару деталей и отправьте. Заявка дойдёт до мастеров рядом", s3t:"Мастер звонит", s3p:"Подходящий мастер свяжется с вами напрямую — цена и сроки между вами", whyTitle:"Почему TapFix?", f1:"Мастера с оценками реальных клиентов", f2:"Полностью бесплатно для клиентов", f3:"Иврит · Арабский · Русский · Английский", f4:"Ваш номер видит только мастер, взявший заказ", techTitle:"🛠️ Мастер? Специалист?", techSub:"Станьте мастером-основателем и получите бонусные кредиты — заказы вашего района прямо в телефон", techBtn:"Свяжитесь с нами ›", privacy:"Политика конфиденциальности", contact:"Контакт", download:"Скачать в App Store", techWa:"Здравствуйте, я мастер и хочу присоединиться к TapFix как мастер-основатель" }
+  he: { dir:"rtl", heroTitle:"צלמו את הבעיה —<br>הטכנאי הטוב באזור חוזר אליכם", heroSub:"בלי לחפש המלצות. בלי עשרים טלפונים. בחינם.", soon:"📲 בקרוב ב-App Store", android:"Android — בהמשך הדרך", regions:"עכו · חיפה · נצרת והסביבה", howTitle:"איך זה עובד?", s1t:"מצלמים", s1p:"מצלמים את התקלה — נזילה, קצר, מזגן — עד 5 תמונות", s2t:"שולחים בחינם", s2p:"ממלאים כמה פרטים ושולחים. הבקשה מגיעה לטכנאים באזורכם", s3t:"הטכנאי מתקשר", s3p:"הטכנאי המתאים חוזר אליכם ישירות — המחיר והמועד ביניכם", whyTitle:"למה TapFix?", f1:"טכנאים מדורגים על ידי לקוחות אמיתיים", f2:"חינם לחלוטין ללקוחות", f3:"עברית · ערבית · רוסית · אנגלית", f4:"הטלפון מועבר לטכנאי שלוקח את העבודה", techTitle:"🛠️ טכנאי? בעל מקצוע?", techSub:"הצטרפו כטכנאים מייסדים וקבלו קרדיטים מתנה — עבודות באזור שלכם, ישר לטלפון", techBtn:"דברו איתנו ›", privacy:"מדיניות פרטיות", contact:"צרו קשר", download:"הורידו עכשיו ב-App Store", techWa:"שלום, אני בעל מקצוע ואשמח להצטרף ל-TapFix כטכנאי מייסד" },
+  ar: { dir:"rtl", heroTitle:"صوّروا العطل —<br>وأفضل فنّي في المنطقة يتواصل معكم", heroSub:"بدون البحث عن توصيات. بدون عشرين مكالمة. مجانًا.", soon:"📲 قريبًا على App Store", android:"Android — لاحقًا", regions:"عكا · حيفا · الناصرة والمنطقة", howTitle:"كيف يعمل TapFix؟", s1t:"صوّروا", s1p:"صوّروا العطل — تسريب، كهرباء، مكيّف — حتى 5 صور", s2t:"أرسلوا مجانًا", s2p:"عبّوا بعض التفاصيل وأرسلوا — يصل الطلب إلى الفنّيين في منطقتكم", s3t:"الفنّي يتصل بكم", s3p:"الفنّي المناسب يتواصل معكم مباشرة — السعر والموعد بينكم", whyTitle:"لماذا TapFix؟", f1:"فنّيون مقيّمون من زبائن حقيقيين", f2:"مجاني تمامًا للزبائن", f3:"عربي · عبري · روسي · إنجليزي", f4:"رقم الهاتف يصل إلى الفنّي الذي يتولّى العمل", techTitle:"🛠️ فنّي؟ صاحب مهنة؟", techSub:"انضموا كفنّيين مؤسسين واحصلوا على رصيد هدية — أعمال في منطقتكم مباشرة إلى هاتفكم", techBtn:"تواصلوا معنا ›", privacy:"سياسة الخصوصية", contact:"تواصلوا معنا", download:"نزّلوا الآن من الـApp Store", techWa:"مرحبًا، أنا فنّي وأرغب بالانضمام إلى TapFix كفنّي مؤسس" },
+  en: { dir:"ltr", heroTitle:"Snap the problem —<br>the best local technician calls you back", heroSub:"No hunting for recommendations. No twenty phone calls. Free.", soon:"📲 Coming soon to the App Store", android:"Android — later on", regions:"Acre · Haifa · Nazareth & area", howTitle:"How it works", s1t:"Snap", s1p:"Photograph the problem — a leak, a short, an A/C — up to 5 photos", s2t:"Send for free", s2p:"Fill in a few details and send. Your request reaches technicians nearby", s3t:"The technician calls", s3p:"The right technician contacts you directly — price and timing are between you", whyTitle:"Why TapFix?", f1:"Technicians rated by real customers", f2:"Completely free for customers", f3:"Hebrew · Arabic · Russian · English", f4:"Your number goes to the technician who takes the job", techTitle:"🛠️ Technician? Pro?", techSub:"Join as a founding technician and get bonus credits — jobs in your area, straight to your phone", techBtn:"Talk to us ›", privacy:"Privacy Policy", contact:"Contact", download:"Download on the App Store", techWa:"Hi, I'm a technician and I'd like to join TapFix as a founding technician" },
+  ru: { dir:"ltr", heroTitle:"Сфотографируйте проблему —<br>лучший мастер района вам перезвонит", heroSub:"Без поиска рекомендаций. Без двадцати звонков. Бесплатно.", soon:"📲 Скоро в App Store", android:"Android — позже", regions:"Акко · Хайфа · Назарет и окрестности", howTitle:"Как это работает", s1t:"Сфотографируйте", s1p:"Снимите неисправность — протечку, замыкание, кондиционер — до 5 фото", s2t:"Отправьте бесплатно", s2p:"Заполните пару деталей и отправьте. Заявка дойдёт до мастеров рядом", s3t:"Мастер звонит", s3p:"Подходящий мастер свяжется с вами напрямую — цена и сроки между вами", whyTitle:"Почему TapFix?", f1:"Мастера с оценками реальных клиентов", f2:"Полностью бесплатно для клиентов", f3:"Иврит · Арабский · Русский · Английский", f4:"Номер получает мастер, который берётся за заказ", techTitle:"🛠️ Мастер? Специалист?", techSub:"Станьте мастером-основателем и получите бонусные кредиты — заказы вашего района прямо в телефон", techBtn:"Свяжитесь с нами ›", privacy:"Политика конфиденциальности", contact:"Контакт", download:"Скачать в App Store", techWa:"Здравствуйте, я мастер и хочу присоединиться к TapFix как мастер-основатель" }
 };
 function applyCta(t) {
   const dl = document.getElementById("downloadBtn");
@@ -143,8 +213,100 @@ function setLang(l) {
   applyCta(t);
   localStorage.setItem("tapfix-lang", l);
 }
-document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+  setLang(b.dataset.lang);
+  /* הצלבה קצרה — מרככת את הרגע שבו עשרות צמתים מתחלפים בבת אחת */
+  if (!prefersReducedMotion()) {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.classList.remove("tf-swap");
+      void el.offsetWidth;              /* מאלץ reflow כדי שהאנימציה תרוץ שוב */
+      el.classList.add("tf-swap");
+    });
+  }
+}));
 setLang(localStorage.getItem("tapfix-lang") || "he");
+
+/* ===== תנועה ===== */
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* חשיפה בגלילה. אם המשתמש ביקש לצמצם תנועה, או שהדפדפן לא תומך —
+   פשוט לא מוסיפים את מחלקת ההסתרה, והתוכן מוצג רגיל. */
+(function () {
+  const targets = document.querySelectorAll("section > h2, .card, .feature, .tech-cta");
+  if (!targets.length) return;
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+  /* חלון בגובה 0 (webview מוטמע, סביבת רינדור ללא ציור) — אין "גלילה לתוך
+     המסך" שתחשוף משהו. לא מסתירים כלום מלכתחילה. */
+  if (!window.innerHeight) return;
+
+  const show = (el, step) => {
+    if (el.classList.contains("tf-in")) return;
+    el.style.transitionDelay = (Math.min(step, 5) * 70) + "ms";
+    el.classList.add("tf-in");
+  };
+
+  targets.forEach(el => el.classList.add("tf-reveal"));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      /* השהיה מדורגת בתוך אותה קבוצה — נעצרת ב-6 כדי שלא תיראה כמו מצגת */
+      const group = el.parentElement ? Array.from(el.parentElement.children) : [el];
+      show(el, group.indexOf(el));
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+  targets.forEach(el => io.observe(el));
+
+  /* רשת ביטחון: תוכן שיווקי לא יישאר בלתי נראה בשום תרחיש.
+     כאן מסירים את מחלקת ההסתרה עצמה במקום להוסיף tf-in — כך שהחשיפה
+     לא תלויה בכך שה-transition בכלל ירוץ (חלון בגובה 0, טאב ברקע,
+     webview שלא מרנדר). מה שכבר נחשף כרגיל לא מושפע.
+     נחשפים כאן רק אלמנטים שכבר נמצאים בתוך המסך ומשום מה לא נחשפו;
+     מה שעדיין מתחת לקיפול נשאר לחשיפה בגלילה — אחרת האפקט היה נמחק
+     שנייה אחרי הטעינה. */
+  setTimeout(() => {
+    targets.forEach(el => {
+      if (el.classList.contains("tf-in")) return;
+      const rect = el.getBoundingClientRect();
+      const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!onScreen) return;
+      el.style.transitionDelay = "";
+      el.classList.remove("tf-reveal");
+    });
+  }, 1200);
+})();
+
+/* פרלקסה על ה-Hero — הכותרת נעה לאט מהגלילה ודוהה כשהיא עוזבת את המסך.
+   rAF אחד לפריים, transform+opacity בלבד. נעצר לגמרי תחת reduced motion. */
+(function () {
+  if (prefersReducedMotion() || !window.innerHeight) return;
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  /* כפתורים מוחרגים — transform ישיר היה דורס את אנימציית הלחיצה שלהם */
+  const parts = Array.from(hero.children).filter(el => el.tagName !== "A");
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const y = window.scrollY;
+    const h = hero.offsetHeight || 1;
+    if (y > h) return;                       /* ה-Hero כבר מחוץ למסך — אין מה לחשב */
+    const p = Math.min(y / h, 1);
+    parts.forEach((el, i) => {
+      /* שכבות: מה שגבוה יותר נע לאט יותר — תחושת עומק */
+      const speed = 0.18 + i * 0.05;
+      el.style.transform = "translateY(" + (y * speed) + "px)";
+      el.style.opacity = String(1 - p * 1.1);
+    });
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
