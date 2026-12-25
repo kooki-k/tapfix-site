@@ -153,6 +153,8 @@ function setLang(l) {
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
 }
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+// The apps open this page with ?lang=<app language>. Russian readers get the English text.
+if (["en", "ru"].includes(new URLSearchParams(location.search).get("lang"))) setLang("en");
 </script>
 </body>
 </html>
