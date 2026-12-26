@@ -1,2 +1,7 @@
 .DS_Store
 .firebase/
+
+# Signing and push keys never go to git
+*.p8
+*.p12
+*.mobileprovision
