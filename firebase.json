@@ -5,7 +5,8 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "DEPLOY.md"
+      "DEPLOY.md",
+      "gen.py"
     ],
     "cleanUrls": true,
     "headers": [
