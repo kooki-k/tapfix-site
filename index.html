@@ -6,15 +6,20 @@
 <title>TapFix | משהו התקלקל? צלמו, וטכנאי מהאזור יתקשר</title>
 <meta name="description" content="צלמו את הבעיה. טכנאי מהאזור יתקשר אליכם. ללקוחות השימוש בחינם.">
 <meta name="theme-color" content="#2563EB">
-<link rel="canonical" href="https://tapfix.co.il/">
+<link rel="canonical" href="https://tapfix.web.app/">
+<link rel="alternate" hreflang="he" href="https://tapfix.web.app/">
+<link rel="alternate" hreflang="ar" href="https://tapfix.web.app/ar">
+<link rel="alternate" hreflang="en" href="https://tapfix.web.app/en">
+<link rel="alternate" hreflang="ru" href="https://tapfix.web.app/ru">
+<link rel="alternate" hreflang="x-default" href="https://tapfix.web.app/">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TapFix">
 <meta property="og:title" content="משהו התקלקל?">
 <meta property="og:description" content="צלמו את הבעיה. טכנאי מהאזור יתקשר אליכם. ללקוחות השימוש בחינם.">
-<meta property="og:url" content="https://tapfix.co.il/">
-<meta property="og:image" content="https://tapfix.co.il/img/share.jpg">
+<meta property="og:url" content="https://tapfix.web.app/">
+<meta property="og:image" content="https://tapfix.web.app/img/share-he.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +29,7 @@
 <a class="skip" href="#main" data-t="skip">דילוג לתוכן</a>
 <header class="bar"><div class="wrap">
   <a class="logo" href="/" aria-label="TapFix"><img src="icon.png" alt="" width="40" height="40"><span>Tap<b>Fix</b></span></a>
-  <select id="lang" data-label="language" aria-label="שפה"><option value="he">עברית</option><option value="ar">العربية</option><option value="en">English</option><option value="ru">Русский</option></select>
+  <select id="lang" data-label="language" aria-label="שפה"><option value="he" selected>עברית</option><option value="ar">العربية</option><option value="en">English</option><option value="ru">Русский</option></select>
 </div></header>
 
 <main id="main">
@@ -35,6 +40,8 @@
       <div class="actions">
         <a class="button main" id="iphone" data-t="iphone" hidden>הורדה לאייפון</a>
         <a class="button main" id="android" data-t="android" hidden>הורדה לאנדרואיד</a>
+        <a class="button main" id="send" data-t="send" href="https://wa.me/972549696545?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%9E%D7%A9%D7%94%D7%95%20%D7%94%D7%AA%D7%A7%D7%9C%D7%A7%D7%9C%20%D7%90%D7%A6%D7%9C%D7%99.%20%D7%90%D7%A0%D7%99%20%D7%A9%D7%95%D7%9C%D7%97%2F%D7%AA%20%D7%AA%D7%9E%D7%95%D7%A0%D7%94.%20%D7%94%D7%99%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%9C%D7%99%3A%20">שלחו תמונה בוואטסאפ</a>
+        <p class="note" id="sendNote" data-t="sendNote">נעביר את הפרטים לטכנאי רק באישורכם.</p>
         <div class="soon" id="soon" data-t="soon">בקרוב ב-App Store וב-Google Play</div>
         <a class="button line" href="#technicians" data-t="pro">אני טכנאי / בעל מקצוע</a>
       </div>
@@ -72,8 +79,8 @@
     <div class="words">
       <h2 data-t="proTitle">טכנאים? העבודות מהאזור מגיעות לטלפון</h2>
       <p data-t="proSub">בוחרים תחומים ואזור עבודה, ומקבלים התראה על כל בקשה מתאימה.</p>
-      <ul><li data-t="p1">רואים את התקלה בתמונות עוד לפני ההחלטה</li><li data-t="p2">מדברים ישירות עם הלקוח</li><li data-t="p3">כל עבודה טובה מוסיפה דירוג לכרטיס שלכם</li></ul>
-      <a class="button dark" id="join" data-t="join" href="https://wa.me/972549696545">הצטרפות בוואטסאפ</a>
+      <ul><li data-t="p1">רואים את התקלה בתמונות עוד לפני ההחלטה</li><li data-t="p2">מדברים ישירות עם הלקוח</li><li data-t="p3">כל עבודה טובה מוסיפה דירוג לכרטיס שלכם</li><li data-t="p4">משלמים בקרדיטים רק על בקשה שבחרתם, והמחיר מוצג לפני הקנייה</li></ul>
+      <a class="button dark" id="join" data-t="join" href="https://wa.me/972549696545?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%91%D7%A2%D7%9C%20%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C-TapFix">הצטרפות בוואטסאפ</a>
     </div>
     <div class="shot"><img class="phone" data-shot="area" data-alt="shotArea" src="img/area-he.webp" alt="בחירת יישוב וטווח עבודה באפליקציה" width="540" height="1174" loading="lazy"></div>
   </div></section>
@@ -86,12 +93,13 @@
       <details><summary data-t="q3">מי מקבל את מספר הטלפון שלי?</summary><p data-t="a3">הטכנאים שלקחו את הבקשה שלכם, עד שלושה.</p></details>
       <details><summary data-t="q4">באילו אזורים זה עובד?</summary><p data-t="a4">אפשר לשלוח בקשה מכל יישוב בארץ. מתחילים בצפון: עכו, הקריות, חיפה והסביבה.</p></details>
       <details><summary data-t="q5">ומה אם העבודה לא הייתה טובה?</summary><p data-t="a5">מדרגים את הטכנאי, והדירוג נכנס לממוצע שלו. מהאפליקציה אפשר גם לדווח עליו או לחסום אותו.</p></details>
+      <details><summary data-t="q6">כמה זה עולה לטכנאי?</summary><p data-t="a6">לקיחת בקשה עולה קרדיטים, והמחיר מוצג לפני הקנייה. מקבלים את פרטי הלקוח, אבל אין הבטחה שהעבודה תיסגר. קונים קרדיטים באפליקציה, והם לא פגים.</p></details>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  <nav><a href="terms" data-t="terms">תנאי שימוש</a><a href="privacy" data-t="privacy">מדיניות פרטיות</a><a href="accessibility" data-t="access">הצהרת נגישות</a><a href="mailto:support@tapfix.co.il" dir="ltr">support@tapfix.co.il</a></nav>
+  <nav><a href="terms?lang=he" data-t="terms">תנאי שימוש</a><a href="privacy?lang=he" data-t="privacy">מדיניות פרטיות</a><a href="accessibility?lang=he" data-t="access">הצהרת נגישות</a><a href="mailto:support@tapfix.co.il" dir="ltr">support@tapfix.co.il</a></nav>
   <p data-t="by">TapFix מופעלת על ידי Khalid Hathot, ישראל</p>
 </div></footer>
 <script src="site.js"></script>
