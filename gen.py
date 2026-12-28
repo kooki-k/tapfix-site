@@ -6,7 +6,7 @@ from urllib.parse import quote
 R='../'; tr=open(R+'TapFix/TapFix/TapFix/Translations.swift',encoding='utf8').read()
 L=['he','ar','en','ru']
 # The address in link previews and for search engines. Change it to https://tapfix.co.il the day that domain opens, and run this again.
-SITE='https://tapfix.web.app'
+SITE='https://tapfix.co.il'
 def app(k): v=re.findall(r'"%s": "((?:[^"\\]|\\.)*)"'%re.escape(k),tr); assert len(v)==4,(k,len(v)); return v
 TR=[('plumbing','אינסטלציה'),('electric','חשמל'),('hvac','מיזוג אוויר'),('carpentry','נגרות'),('painting','צביעה'),('tiling','ריצוף'),('phones','טלפונים'),('appliances','מכשירי חשמל'),('locks','מנעולן'),('shutters','תריסים'),('other','אחר')]
 # one short line each, without the app's "snap and send" endings
@@ -23,7 +23,7 @@ T={
 'h1':app('welcome.title'),
 'sub':['צלמו את הבעיה. טכנאי מהאזור יתקשר אליכם. ללקוחות השימוש בחינם.','صوّر المشكلة، ويتصل بك فنّي من منطقتك. الاستخدام مجاني للزبائن.','Take a photo of it. A technician from your area will call you. Free for customers.','Сфотографируйте поломку. Вам позвонит мастер из вашего района. Для клиентов бесплатно.'],
 'send':['שלחו תמונה בוואטסאפ','إرسال صورة عبر واتساب','Send a photo on WhatsApp','Отправить фото в WhatsApp'],
-'sendNote':['נעביר את הפרטים לטכנאי רק באישורכם.','ننقل تفاصيلك إلى فنّي فقط بعد موافقتك.','We pass your details to a technician only with your consent.','Мы передадим ваши данные мастеру только с вашего согласия.'],
+'sendNote':['הפרטים עוברים לטכנאי אחרי שאתם מאשרים.','ننقل تفاصيلك إلى فنّي بعد موافقتك.','Your details go to a technician after you agree.','Ваши данные передаются мастеру после вашего согласия.'],
 'sendText':['שלום, משהו התקלקל אצלי. אני שולח/ת תמונה. היישוב שלי: ','مرحبًا، تعطّل شيء عندي. سأرسل صورة. بلدتي: ','Hello, something broke at my place. I am sending a photo. My town: ','Здравствуйте, у меня что-то сломалось. Отправляю фото. Мой город: '],
 'soon':['בקרוב ב-App Store וב-Google Play','قريبًا على App Store و Google Play','Coming soon to the App Store and Google Play','Скоро в App Store и Google Play'],
 'iphone':['הורדה לאייפון','تنزيل للآيفون','Get it for iPhone','Скачать для iPhone'],'android':['הורדה לאנדרואיד','تنزيل لأندرويد','Get it for Android','Скачать для Android'],
@@ -41,7 +41,7 @@ T={
 'p1':['רואים את התקלה בתמונות עוד לפני ההחלטה','ترى العطل بالصور قبل أن تقرّر','See the problem in photos before you decide','Поломка видна на фото ещё до решения'],
 'p2':['מדברים ישירות עם הלקוח','تتحدّث مع الزبون مباشرة','Talk to the customer directly','Общаетесь с клиентом напрямую'],
 'p3':['כל עבודה טובה מוסיפה דירוג לכרטיס שלכם','كل عمل جيد يضيف تقييمًا إلى بطاقتك','Every good job adds a rating to your card','Каждая хорошая работа добавляет оценку в вашу карточку'],
-'p4':['משלמים בקרדיטים רק על בקשה שבחרתם, והמחיר מוצג לפני הקנייה','تدفع بالكريديت فقط على الطلب الذي تختاره، والسعر ظاهر قبل الشراء','Pay credits only for a request you choose, with the price shown first','Платите кредитами только за выбранную заявку, цена видна заранее'],
+'p4':['בוחרים בקשה ומשלמים עליה בקרדיטים, והמחיר מוצג לפני הקנייה','تختار الطلب وتدفع ثمنه بالكريديت، والسعر ظاهر قبل الشراء','Choose a request and pay for it with credits, with the price shown first','Выбираете заявку и платите за неё кредитами, цена видна заранее'],
 'join':['הצטרפות בוואטסאפ','الانضمام عبر واتساب','Join on WhatsApp','Написать в WhatsApp'],
 'joinText':['שלום, אני בעל מקצוע ואשמח להצטרף ל-TapFix','مرحبًا، أنا صاحب مهنة وأرغب بالانضمام إلى TapFix','Hello, I am a technician and would like to join TapFix','Здравствуйте, я мастер и хочу присоединиться к TapFix'],
 'askTitle':['שאלות','أسئلة','Questions','Вопросы'],
