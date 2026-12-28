@@ -6,7 +6,7 @@ from urllib.parse import quote
 R='../'; tr=open(R+'TapFix/TapFix/TapFix/Translations.swift',encoding='utf8').read()
 L=['he','ar','en','ru']
 # The address in link previews and for search engines. Change it to https://tapfix.co.il the day that domain opens, and run this again.
-SITE='https://tapfix.web.app'
+SITE='https://tapfix.co.il'
 def app(k): v=re.findall(r'"%s": "((?:[^"\\]|\\.)*)"'%re.escape(k),tr); assert len(v)==4,(k,len(v)); return v
 TR=[('plumbing','אינסטלציה'),('electric','חשמל'),('hvac','מיזוג אוויר'),('carpentry','נגרות'),('painting','צביעה'),('tiling','ריצוף'),('phones','טלפונים'),('appliances','מכשירי חשמל'),('locks','מנעולן'),('shutters','תריסים'),('other','אחר')]
 # one short line each, without the app's "snap and send" endings
