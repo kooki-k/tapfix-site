@@ -1,8 +1,12 @@
 # Run it in this folder, with the TapFix repository beside it.
-# Writes index.html and site.js: the Hebrew words stand in the page itself, the other languages in site.js.
+# Writes index.html (Hebrew), ar.html, en.html, ru.html, site.js, sitemap.xml and robots.txt.
+# Each language has its own address, so a shared link and a search result show its own words.
 import json,re
+from urllib.parse import quote
 R='../'; tr=open(R+'TapFix/TapFix/TapFix/Translations.swift',encoding='utf8').read()
-L=['he','ar','en','ru']; 
+L=['he','ar','en','ru']
+# The address in link previews and for search engines. Change it to https://tapfix.co.il the day that domain opens, and run this again.
+SITE='https://tapfix.web.app'
 def app(k): v=re.findall(r'"%s": "((?:[^"\\]|\\.)*)"'%re.escape(k),tr); assert len(v)==4,(k,len(v)); return v
 TR=[('plumbing','אינסטלציה'),('electric','חשמל'),('hvac','מיזוג אוויר'),('carpentry','נגרות'),('painting','צביעה'),('tiling','ריצוף'),('phones','טלפונים'),('appliances','מכשירי חשמל'),('locks','מנעולן'),('shutters','תריסים'),('other','אחר')]
 # one short line each, without the app's "snap and send" endings
@@ -18,6 +22,9 @@ T={
 'language':['שפה','اللغة','Language','Язык'],
 'h1':app('welcome.title'),
 'sub':['צלמו את הבעיה. טכנאי מהאזור יתקשר אליכם. ללקוחות השימוש בחינם.','صوّروا المشكلة، ويتصل بكم فنّي من منطقتكم. الاستخدام مجاني للزبائن.','Take a photo of it. A technician from your area will call you. Free for customers.','Сфотографируйте поломку. Вам позвонит мастер из вашего района. Для клиентов бесплатно.'],
+'send':['שלחו תמונה בוואטסאפ','أرسلوا صورة عبر واتساب','Send a photo on WhatsApp','Отправить фото в WhatsApp'],
+'sendNote':['נעביר את הפרטים לטכנאי רק באישורכם.','ننقل تفاصيلكم إلى فنّي فقط بعد موافقتكم.','We pass your details to a technician only with your consent.','Мы передадим ваши данные мастеру только с вашего согласия.'],
+'sendText':['שלום, משהו התקלקל אצלי. אני שולח/ת תמונה. היישוב שלי: ','مرحبًا، تعطّل شيء عندي. سأرسل صورة. بلدتي: ','Hello, something broke at my place. I am sending a photo. My town: ','Здравствуйте, у меня что-то сломалось. Отправляю фото. Мой город: '],
 'soon':['בקרוב ב-App Store וב-Google Play','قريبًا على App Store و Google Play','Coming soon to the App Store and Google Play','Скоро в App Store и Google Play'],
 'iphone':['הורדה לאייפון','تنزيل للآيفون','Get it for iPhone','Скачать для iPhone'],'android':['הורדה לאנדרואיד','تنزيل لأندرويد','Get it for Android','Скачать для Android'],
 'pro':app('welcome.techBtn'),
@@ -34,6 +41,7 @@ T={
 'p1':['רואים את התקלה בתמונות עוד לפני ההחלטה','ترون العطل بالصور قبل أن تقرّروا','See the problem in photos before you decide','Поломка видна на фото ещё до решения'],
 'p2':['מדברים ישירות עם הלקוח','تتحدّثون مع الزبون مباشرة','Talk to the customer directly','Общаетесь с клиентом напрямую'],
 'p3':['כל עבודה טובה מוסיפה דירוג לכרטיס שלכם','كل عمل جيد يضيف تقييمًا إلى بطاقتكم','Every good job adds a rating to your card','Каждая хорошая работа добавляет оценку в вашу карточку'],
+'p4':['משלמים בקרדיטים רק על בקשה שבחרתם, והמחיר מוצג לפני הקנייה','تدفعون بالكريديت فقط على الطلب الذي تختارونه، والسعر ظاهر قبل الشراء','Pay credits only for a request you choose, with the price shown first','Платите кредитами только за выбранную заявку, цена видна заранее'],
 'join':['הצטרפות בוואטסאפ','الانضمام عبر واتساب','Join on WhatsApp','Написать в WhatsApp'],
 'joinText':['שלום, אני בעל מקצוע ואשמח להצטרף ל-TapFix','مرحبًا، أنا صاحب مهنة وأرغب بالانضمام إلى TapFix','Hello, I am a technician and would like to join TapFix','Здравствуйте, я мастер и хочу присоединиться к TapFix'],
 'askTitle':['שאלות','أسئلة','Questions','Вопросы'],
@@ -47,6 +55,8 @@ T={
 'a4':['אפשר לשלוח בקשה מכל יישוב בארץ. מתחילים בצפון: עכו, הקריות, חיפה והסביבה.','يمكن إرسال طلب من كل بلدة في البلاد. نبدأ من الشمال: عكا، الكريوت، حيفا والمنطقة.','You can send a request from any town in Israel. We start in the north: Acre, the Krayot, Haifa and around.','Заявку можно отправить из любого города Израиля. Начинаем с севера: Акко, Крайот, Хайфа и окрестности.'],
 'q5':['ומה אם העבודה לא הייתה טובה?','وماذا لو لم يكن العمل جيدًا؟','What if the work was not good?','А если работа сделана плохо?'],
 'a5':['מדרגים את הטכנאי, והדירוג נכנס לממוצע שלו. מהאפליקציה אפשר גם לדווח עליו או לחסום אותו.','تقيّمون الفنّي، ويدخل التقييم في معدّله. ويمكن أيضًا الإبلاغ عنه أو حظره من التطبيق.','Rate the technician, and it counts in their average. In the app you can also report or block them.','Поставьте оценку, она войдёт в средний балл мастера. В приложении можно также пожаловаться на него или заблокировать.'],
+'q6':['כמה זה עולה לטכנאי?','كم يكلّف ذلك الفنّي؟','What does it cost a technician?','Сколько это стоит мастеру?'],
+'a6':['לקיחת בקשה עולה קרדיטים, והמחיר מוצג לפני הקנייה. מקבלים את פרטי הלקוח, אבל אין הבטחה שהעבודה תיסגר. קונים קרדיטים באפליקציה, והם לא פגים.','استلام الطلب يكلّف كريديت، والسعر ظاهر قبل الشراء. تحصلون على تفاصيل الزبون، ولا يضمن ذلك الحصول على العمل. يُشترى الكريديت داخل التطبيق ولا تنتهي صلاحيته.','Taking a request costs credits, and the price is shown before you buy. You get the customer’s details, but the job itself is not guaranteed. Credits are bought in the app and do not expire.','Заявка стоит кредиты, цена видна до покупки. Вы получаете данные клиента, но сам заказ не гарантирован. Кредиты покупаются в приложении и не сгорают.'],
 'privacy':['מדיניות פרטיות','سياسة الخصوصية','Privacy policy','Политика конфиденциальности'],'terms':['תנאי שימוש','شروط الاستخدام','Terms of use','Условия использования'],
 'access':['הצהרת נגישות','بيان إتاحة الوصول','Accessibility','Доступность'],'by':['TapFix מופעלת על ידי Khalid Hathot, ישראל','TapFix بإدارة Khalid Hathot، إسرائيل','TapFix is run by Khalid Hathot, Israel','TapFix управляет Khalid Hathot, Израиль'],
 'shotForm':['טופס הבקשה באפליקציה, עם תמונה של התקלה','نموذج الطلب في التطبيق مع صورة العطل','The request form in the app, with a photo of the problem','Форма заявки в приложении с фото поломки'],
@@ -56,29 +66,38 @@ T={
 }
 for s,he in TR: T['t.'+s]=app('cat.'+he); T['x.'+s]=EX[s]
 for k,v in T.items(): assert len(v)==4,k
-h=lambda k:T[k][0].replace('&','&amp;').replace('"','&quot;')
-t=lambda tag,k,a='':f'<{tag}{a} data-t="{k}">{h(k)}</{tag}>'
-shot=lambda name,k,cls='phone',lazy=' loading="lazy"':f'<img class="{cls}" data-shot="{name}" data-alt="{k}" src="img/{name}-he.webp" alt="{h(k)}" width="540" height="1174"{lazy}>'
-trades='\n'.join(f'      <li><img src="img/{s}.webp" alt="" width="720" height="405" loading="lazy">{t("h3","t."+s)}{t("p","x."+s)}</li>' for s,_ in TR)
-steps='\n'.join(f'      <li>{shot(n,k)}{t("h3",f"s{i}")}{t("p",f"s{i}p")}</li>' for i,(n,k) in enumerate([('form','shotForm'),('home','shotHome'),('taken','shotTaken')],1))
-faq='\n'.join(f'      <details><summary data-t="q{i}">{h(f"q{i}")}</summary>{t("p",f"a{i}")}</details>' for i in range(1,6))
-page=f'''<!DOCTYPE html>
-<html lang="he" dir="rtl">
+PATH={'he':'/','ar':'/ar','en':'/en','ru':'/ru'}; NAME={'he':'עברית','ar':'العربية','en':'English','ru':'Русский'}
+alternate='\n'.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PATH[l]}">' for l in L)+f'\n<link rel="alternate" hreflang="x-default" href="{SITE}/">'
+def write(i,l):
+  d='rtl' if l in('he','ar') else 'ltr'
+  own='' if l=='he' else f' data-page="{l}"'  # the Hebrew address still opens in the visitor's language
+  share=f'share-{l}.jpg' if l in('he','ar') else 'share.jpg'
+  options=''.join(f'<option value="{x}"{" selected" if x==l else ""}>{NAME[x]}</option>' for x in L)
+  wa=lambda k:'https://wa.me/972549696545?text='+quote(T[k][i],safe="!'()*")
+  h=lambda k:T[k][i].replace('&','&amp;').replace('"','&quot;')
+  t=lambda tag,k,a='':f'<{tag}{a} data-t="{k}">{h(k)}</{tag}>'
+  shot=lambda name,k,cls='phone',lazy=' loading="lazy"':f'<img class="{cls}" data-shot="{name}" data-alt="{k}" src="img/{name}-{l}.webp" alt="{h(k)}" width="540" height="1174"{lazy}>'
+  trades='\n'.join(f'      <li><img src="img/{s}.webp" alt="" width="720" height="405" loading="lazy">{t("h3","t."+s)}{t("p","x."+s)}</li>' for s,_ in TR)
+  steps='\n'.join(f'      <li>{shot(n,k)}{t("h3",f"s{n_}")}{t("p",f"s{n_}p")}</li>' for n_,(n,k) in enumerate([('form','shotForm'),('home','shotHome'),('taken','shotTaken')],1))
+  faq='\n'.join(f'      <details><summary data-t="q{n_}">{h(f"q{n_}")}</summary>{t("p",f"a{n_}")}</details>' for n_ in range(1,7))
+  page=f'''<!DOCTYPE html>
+<html lang="{l}" dir="{d}"{own}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{T['page'][0]}</title>
+<title>{T['page'][i]}</title>
 <meta name="description" content="{h('sub')}">
 <meta name="theme-color" content="#2563EB">
-<link rel="canonical" href="https://tapfix.co.il/">
+<link rel="canonical" href="{SITE}{PATH[l]}">
+{alternate}
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TapFix">
 <meta property="og:title" content="{h('h1')}">
 <meta property="og:description" content="{h('sub')}">
-<meta property="og:url" content="https://tapfix.co.il/">
-<meta property="og:image" content="https://tapfix.co.il/img/share.jpg">
+<meta property="og:url" content="{SITE}{PATH[l]}">
+<meta property="og:image" content="{SITE}/img/{share}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -87,18 +106,20 @@ page=f'''<!DOCTYPE html>
 <body>
 {t('a','skip',' class="skip" href="#main"')}
 <header class="bar"><div class="wrap">
-  <a class="logo" href="/" aria-label="TapFix"><img src="icon.png" alt="" width="40" height="40"><span>Tap<b>Fix</b></span></a>
-  <select id="lang" data-label="language" aria-label="{h('language')}"><option value="he">עברית</option><option value="ar">العربية</option><option value="en">English</option><option value="ru">Русский</option></select>
+  <a class="logo" href="{PATH[l]}" aria-label="TapFix"><img src="icon.png" alt="" width="40" height="40"><span>Tap<b>Fix</b></span></a>
+  <select id="lang" data-label="language" aria-label="{h('language')}">{options}</select>
 </div></header>
 
 <main id="main">
   <div class="first">
-    <div class="words"><div dir="rtl" data-dir>
+    <div class="words"><div dir="{d}" data-dir>
       {t('h1','h1')}
       {t('p','sub')}
       <div class="actions">
         <a class="button main" id="iphone" data-t="iphone" hidden>{h('iphone')}</a>
         <a class="button main" id="android" data-t="android" hidden>{h('android')}</a>
+        <a class="button main" id="send" data-t="send" href="{wa('sendText')}">{h('send')}</a>
+        {t('p','sendNote',' class="note" id="sendNote"')}
         {t('div','soon',' class="soon" id="soon"')}
         {t('a','pro',' class="button line" href="#technicians"')}
       </div>
@@ -124,8 +145,8 @@ page=f'''<!DOCTYPE html>
     <div class="words">
       {t('h2','proTitle')}
       {t('p','proSub')}
-      <ul>{t('li','p1')}{t('li','p2')}{t('li','p3')}</ul>
-      <a class="button dark" id="join" data-t="join" href="https://wa.me/972549696545">{h('join')}</a>
+      <ul>{t('li','p1')}{t('li','p2')}{t('li','p3')}{t('li','p4')}</ul>
+      <a class="button dark" id="join" data-t="join" href="{wa('joinText')}">{h('join')}</a>
     </div>
     <div class="shot">{shot('area','shotArea')}</div>
   </div></section>
@@ -139,14 +160,17 @@ page=f'''<!DOCTYPE html>
 </main>
 
 <footer><div class="wrap">
-  <nav>{t('a','terms',' href="terms"')}{t('a','privacy',' href="privacy"')}{t('a','access',' href="accessibility"')}<a href="mailto:support@tapfix.co.il" dir="ltr">support@tapfix.co.il</a></nav>
+  <nav>{t('a','terms',' href="terms?lang='+l+'"')}{t('a','privacy',' href="privacy?lang='+l+'"')}{t('a','access',' href="accessibility?lang='+l+'"')}<a href="mailto:support@tapfix.co.il" dir="ltr">support@tapfix.co.il</a></nav>
   {t('p','by')}
 </div></footer>
 <script src="site.js"></script>
 </body>
 </html>
 '''
-open('index.html','w',encoding='utf8').write(page)
+  open('index.html' if l=='he' else l+'.html','w',encoding='utf8').write(page); return len(page)
+sizes=[write(i,l) for i,l in enumerate(L)]
+open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in PATH.values())+'</urlset>\n')
+open('robots.txt','w',encoding='utf8').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 words={l:{k:v[i] for k,v in T.items()} for i,l in enumerate(L)}
 js='''/* The day the app is in the stores: fill in these two lines, and the buttons appear. */
 const APP_STORE_URL = "";
@@ -157,6 +181,10 @@ const WHATSAPP = "972549696545";
 const WORDS = '''+json.dumps(words,ensure_ascii=False,indent=1)+''';
 
 const byId = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+// ?src=poster on a poster, ?src=instagram in a profile: the WhatsApp message then starts with [poster], so we know what works
+const source = /^[a-z0-9-]{1,20}$/.test(query.get("src") || "") ? query.get("src") : "";
+const whatsapp = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent((source ? `[${source}] ` : "") + text)}`;
 function show(lang) {
   const words = WORDS[lang], rtl = lang === "he" || lang === "ar";
   document.documentElement.lang = lang;
@@ -166,17 +194,24 @@ function show(lang) {
   document.querySelectorAll("[data-dir]").forEach((e) => { e.dir = rtl ? "rtl" : "ltr"; });
   document.querySelectorAll("[data-label]").forEach((e) => { e.setAttribute("aria-label", words[e.dataset.label]); });
   document.querySelectorAll("[data-shot]").forEach((e) => { e.src = `img/${e.dataset.shot}-${lang}.webp`; e.alt = words[e.dataset.alt]; });
+  document.querySelectorAll("footer a[data-t]").forEach((e) => { e.search = `?lang=${lang}`; });
   byId("lang").value = lang;
-  byId("join").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(words.joinText)}`;
+  byId("join").href = whatsapp(words.joinText);
+  byId("send").href = whatsapp(words.sendText);
 }
 for (const [id, url] of [["iphone", APP_STORE_URL], ["android", GOOGLE_PLAY_URL]]) if (url) { byId(id).href = url; byId(id).hidden = false; }
-byId("soon").hidden = Boolean(APP_STORE_URL && GOOGLE_PLAY_URL);
+// Until the app is in both stores, a customer can already send a photo on WhatsApp
+for (const id of ["soon", "send", "sendNote"]) byId(id).hidden = Boolean(APP_STORE_URL && GOOGLE_PLAY_URL);
 
 const KEY = "tapfix-lang"; // the terms and privacy pages read it too
 const known = (l) => (l && WORDS[l] ? l : null);
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }
-show(known(new URLSearchParams(location.search).get("lang")) || known(saved) || known((navigator.language || "").slice(0, 2)) || "he");
-byId("lang").addEventListener("change", (e) => { show(e.target.value); try { localStorage.setItem(KEY, e.target.value); } catch { /* the choice holds for this page */ } });
+show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved) || known((navigator.language || "").slice(0, 2)) || "he");
+byId("lang").addEventListener("change", (e) => {
+  const lang = e.target.value;
+  try { localStorage.setItem(KEY, lang); } catch { /* the address carries the choice */ }
+  location.href = (lang === "he" ? "/?lang=he" : `/${lang}`) + (source ? `${lang === "he" ? "&" : "?"}src=${source}` : "");
+});
 '''
-open('site.js','w',encoding='utf8').write(js); print('written',len(page),len(js))
+open('site.js','w',encoding='utf8').write(js); print('written',sizes,len(js))

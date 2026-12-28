@@ -12,6 +12,8 @@ firebase deploy --only hosting
 
 ## تذكير قبل النشر الأول
 
-- عبّي بأول `index.html` (جوا `<script>`) سطرين الـCONFIG: رابط الـApp Store ورقم واتساب الفنيين.
+- يوم نزول التطبيق: عبّي رابطي المتاجر بأول `site.js`، ونفس السطرين جوا `gen.py`. زر واتساب للزبون بيختفي لحاله لما الرابطين يكونوا موجودين.
+- يوم ما يفتح الدومين tapfix.co.il: غيّر `SITE` بأول `gen.py` وشغّل `python3 gen.py`.
+- الصفحات `index.html` و`ar.html` و`en.html` و`ru.html` بيكتبها `gen.py`. لا تعدّلها بالإيد.
 - ✅ أيقونة `icon.png` صارت TapFix (تحدّثت مع الريبراند 2026-07-19).
 - لما يكون في إيرادات وتشتري دومين tapfix.co.il — بينربط على نفس الموقع من Firebase Console ‏← Hosting ‏← Add custom domain.

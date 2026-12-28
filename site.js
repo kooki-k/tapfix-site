@@ -11,6 +11,9 @@ const WORDS = {
   "language": "שפה",
   "h1": "משהו התקלקל?",
   "sub": "צלמו את הבעיה. טכנאי מהאזור יתקשר אליכם. ללקוחות השימוש בחינם.",
+  "send": "שלחו תמונה בוואטסאפ",
+  "sendNote": "נעביר את הפרטים לטכנאי רק באישורכם.",
+  "sendText": "שלום, משהו התקלקל אצלי. אני שולח/ת תמונה. היישוב שלי: ",
   "soon": "בקרוב ב-App Store וב-Google Play",
   "iphone": "הורדה לאייפון",
   "android": "הורדה לאנדרואיד",
@@ -28,6 +31,7 @@ const WORDS = {
   "p1": "רואים את התקלה בתמונות עוד לפני ההחלטה",
   "p2": "מדברים ישירות עם הלקוח",
   "p3": "כל עבודה טובה מוסיפה דירוג לכרטיס שלכם",
+  "p4": "משלמים בקרדיטים רק על בקשה שבחרתם, והמחיר מוצג לפני הקנייה",
   "join": "הצטרפות בוואטסאפ",
   "joinText": "שלום, אני בעל מקצוע ואשמח להצטרף ל-TapFix",
   "askTitle": "שאלות",
@@ -41,6 +45,8 @@ const WORDS = {
   "a4": "אפשר לשלוח בקשה מכל יישוב בארץ. מתחילים בצפון: עכו, הקריות, חיפה והסביבה.",
   "q5": "ומה אם העבודה לא הייתה טובה?",
   "a5": "מדרגים את הטכנאי, והדירוג נכנס לממוצע שלו. מהאפליקציה אפשר גם לדווח עליו או לחסום אותו.",
+  "q6": "כמה זה עולה לטכנאי?",
+  "a6": "לקיחת בקשה עולה קרדיטים, והמחיר מוצג לפני הקנייה. מקבלים את פרטי הלקוח, אבל אין הבטחה שהעבודה תיסגר. קונים קרדיטים באפליקציה, והם לא פגים.",
   "privacy": "מדיניות פרטיות",
   "terms": "תנאי שימוש",
   "access": "הצהרת נגישות",
@@ -78,6 +84,9 @@ const WORDS = {
   "language": "اللغة",
   "h1": "تعطّل شيء عندكم؟",
   "sub": "صوّروا المشكلة، ويتصل بكم فنّي من منطقتكم. الاستخدام مجاني للزبائن.",
+  "send": "أرسلوا صورة عبر واتساب",
+  "sendNote": "ننقل تفاصيلكم إلى فنّي فقط بعد موافقتكم.",
+  "sendText": "مرحبًا، تعطّل شيء عندي. سأرسل صورة. بلدتي: ",
   "soon": "قريبًا على App Store و Google Play",
   "iphone": "تنزيل للآيفون",
   "android": "تنزيل لأندرويد",
@@ -95,6 +104,7 @@ const WORDS = {
   "p1": "ترون العطل بالصور قبل أن تقرّروا",
   "p2": "تتحدّثون مع الزبون مباشرة",
   "p3": "كل عمل جيد يضيف تقييمًا إلى بطاقتكم",
+  "p4": "تدفعون بالكريديت فقط على الطلب الذي تختارونه، والسعر ظاهر قبل الشراء",
   "join": "الانضمام عبر واتساب",
   "joinText": "مرحبًا، أنا صاحب مهنة وأرغب بالانضمام إلى TapFix",
   "askTitle": "أسئلة",
@@ -108,6 +118,8 @@ const WORDS = {
   "a4": "يمكن إرسال طلب من كل بلدة في البلاد. نبدأ من الشمال: عكا، الكريوت، حيفا والمنطقة.",
   "q5": "وماذا لو لم يكن العمل جيدًا؟",
   "a5": "تقيّمون الفنّي، ويدخل التقييم في معدّله. ويمكن أيضًا الإبلاغ عنه أو حظره من التطبيق.",
+  "q6": "كم يكلّف ذلك الفنّي؟",
+  "a6": "استلام الطلب يكلّف كريديت، والسعر ظاهر قبل الشراء. تحصلون على تفاصيل الزبون، ولا يضمن ذلك الحصول على العمل. يُشترى الكريديت داخل التطبيق ولا تنتهي صلاحيته.",
   "privacy": "سياسة الخصوصية",
   "terms": "شروط الاستخدام",
   "access": "بيان إتاحة الوصول",
@@ -145,6 +157,9 @@ const WORDS = {
   "language": "Language",
   "h1": "Something broke?",
   "sub": "Take a photo of it. A technician from your area will call you. Free for customers.",
+  "send": "Send a photo on WhatsApp",
+  "sendNote": "We pass your details to a technician only with your consent.",
+  "sendText": "Hello, something broke at my place. I am sending a photo. My town: ",
   "soon": "Coming soon to the App Store and Google Play",
   "iphone": "Get it for iPhone",
   "android": "Get it for Android",
@@ -162,6 +177,7 @@ const WORDS = {
   "p1": "See the problem in photos before you decide",
   "p2": "Talk to the customer directly",
   "p3": "Every good job adds a rating to your card",
+  "p4": "Pay credits only for a request you choose, with the price shown first",
   "join": "Join on WhatsApp",
   "joinText": "Hello, I am a technician and would like to join TapFix",
   "askTitle": "Questions",
@@ -175,6 +191,8 @@ const WORDS = {
   "a4": "You can send a request from any town in Israel. We start in the north: Acre, the Krayot, Haifa and around.",
   "q5": "What if the work was not good?",
   "a5": "Rate the technician, and it counts in their average. In the app you can also report or block them.",
+  "q6": "What does it cost a technician?",
+  "a6": "Taking a request costs credits, and the price is shown before you buy. You get the customer’s details, but the job itself is not guaranteed. Credits are bought in the app and do not expire.",
   "privacy": "Privacy policy",
   "terms": "Terms of use",
   "access": "Accessibility",
@@ -212,6 +230,9 @@ const WORDS = {
   "language": "Язык",
   "h1": "Что-то сломалось?",
   "sub": "Сфотографируйте поломку. Вам позвонит мастер из вашего района. Для клиентов бесплатно.",
+  "send": "Отправить фото в WhatsApp",
+  "sendNote": "Мы передадим ваши данные мастеру только с вашего согласия.",
+  "sendText": "Здравствуйте, у меня что-то сломалось. Отправляю фото. Мой город: ",
   "soon": "Скоро в App Store и Google Play",
   "iphone": "Скачать для iPhone",
   "android": "Скачать для Android",
@@ -229,6 +250,7 @@ const WORDS = {
   "p1": "Поломка видна на фото ещё до решения",
   "p2": "Общаетесь с клиентом напрямую",
   "p3": "Каждая хорошая работа добавляет оценку в вашу карточку",
+  "p4": "Платите кредитами только за выбранную заявку, цена видна заранее",
   "join": "Написать в WhatsApp",
   "joinText": "Здравствуйте, я мастер и хочу присоединиться к TapFix",
   "askTitle": "Вопросы",
@@ -242,6 +264,8 @@ const WORDS = {
   "a4": "Заявку можно отправить из любого города Израиля. Начинаем с севера: Акко, Крайот, Хайфа и окрестности.",
   "q5": "А если работа сделана плохо?",
   "a5": "Поставьте оценку, она войдёт в средний балл мастера. В приложении можно также пожаловаться на него или заблокировать.",
+  "q6": "Сколько это стоит мастеру?",
+  "a6": "Заявка стоит кредиты, цена видна до покупки. Вы получаете данные клиента, но сам заказ не гарантирован. Кредиты покупаются в приложении и не сгорают.",
   "privacy": "Политика конфиденциальности",
   "terms": "Условия использования",
   "access": "Доступность",
@@ -276,6 +300,10 @@ const WORDS = {
 };
 
 const byId = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+// ?src=poster on a poster, ?src=instagram in a profile: the WhatsApp message then starts with [poster], so we know what works
+const source = /^[a-z0-9-]{1,20}$/.test(query.get("src") || "") ? query.get("src") : "";
+const whatsapp = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent((source ? `[${source}] ` : "") + text)}`;
 function show(lang) {
   const words = WORDS[lang], rtl = lang === "he" || lang === "ar";
   document.documentElement.lang = lang;
@@ -285,15 +313,22 @@ function show(lang) {
   document.querySelectorAll("[data-dir]").forEach((e) => { e.dir = rtl ? "rtl" : "ltr"; });
   document.querySelectorAll("[data-label]").forEach((e) => { e.setAttribute("aria-label", words[e.dataset.label]); });
   document.querySelectorAll("[data-shot]").forEach((e) => { e.src = `img/${e.dataset.shot}-${lang}.webp`; e.alt = words[e.dataset.alt]; });
+  document.querySelectorAll("footer a[data-t]").forEach((e) => { e.search = `?lang=${lang}`; });
   byId("lang").value = lang;
-  byId("join").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(words.joinText)}`;
+  byId("join").href = whatsapp(words.joinText);
+  byId("send").href = whatsapp(words.sendText);
 }
 for (const [id, url] of [["iphone", APP_STORE_URL], ["android", GOOGLE_PLAY_URL]]) if (url) { byId(id).href = url; byId(id).hidden = false; }
-byId("soon").hidden = Boolean(APP_STORE_URL && GOOGLE_PLAY_URL);
+// Until the app is in both stores, a customer can already send a photo on WhatsApp
+for (const id of ["soon", "send", "sendNote"]) byId(id).hidden = Boolean(APP_STORE_URL && GOOGLE_PLAY_URL);
 
 const KEY = "tapfix-lang"; // the terms and privacy pages read it too
 const known = (l) => (l && WORDS[l] ? l : null);
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }
-show(known(new URLSearchParams(location.search).get("lang")) || known(saved) || known((navigator.language || "").slice(0, 2)) || "he");
-byId("lang").addEventListener("change", (e) => { show(e.target.value); try { localStorage.setItem(KEY, e.target.value); } catch { /* the choice holds for this page */ } });
+show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved) || known((navigator.language || "").slice(0, 2)) || "he");
+byId("lang").addEventListener("change", (e) => {
+  const lang = e.target.value;
+  try { localStorage.setItem(KEY, lang); } catch { /* the address carries the choice */ }
+  location.href = (lang === "he" ? "/?lang=he" : `/${lang}`) + (source ? `${lang === "he" ? "&" : "?"}src=${source}` : "");
+});
