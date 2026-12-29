@@ -4,13 +4,21 @@
     "public": ".",
     "ignore": [
       "firebase.json",
-      "**/.*",
+      ".git/**",
+      ".firebase/**",
+      ".firebaserc",
+      ".gitignore",
+      "**/.DS_Store",
       "**/*.log",
       "DEPLOY.md",
       "gen.py"
     ],
     "cleanUrls": true,
     "headers": [
+      {
+        "source": "/.well-known/apple-app-site-association",
+        "headers": [{ "key": "Content-Type", "value": "application/json" }]
+      },
       {
         "source": "**",
         "headers": [
