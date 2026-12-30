@@ -211,7 +211,7 @@ let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }
 show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved)
   // Search engines read with an English browser. For them this address is the Hebrew page, as it says it is
-  || (/bot|crawl|spider|Google-InspectionTool/i.test(navigator.userAgent) ? "he" : known((navigator.language || "").slice(0, 2))) || "he");
+  || (/bot|crawl|spider|Google-InspectionTool/i.test(navigator.userAgent.replace(/cubot/gi, "")) ? "he" : known((navigator.language || "").slice(0, 2))) || "he");
 byId("lang").addEventListener("change", (e) => {
   const lang = e.target.value;
   try { localStorage.setItem(KEY, lang); } catch { /* the address carries the choice */ }
