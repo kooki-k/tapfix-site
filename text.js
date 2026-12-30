@@ -5,6 +5,8 @@ function show(lang) {
   document.documentElement.dir = lang === "he" || lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("main > [lang], footer > [lang]").forEach((e) => { e.hidden = e.lang !== lang; });
   document.getElementById("lang").value = lang;
+  // the next page opens in the language of this one
+  document.querySelectorAll('footer a:not([href^="mailto"])').forEach((a) => { a.search = `?lang=${lang}`; });
 }
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }

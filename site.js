@@ -321,12 +321,16 @@ function show(lang) {
 for (const [id, url] of [["iphone", APP_STORE_URL], ["android", GOOGLE_PLAY_URL]]) if (url) { byId(id).href = url; byId(id).hidden = false; }
 // Until the app is in both stores, a customer can already send a photo on WhatsApp
 for (const id of ["soon", "send", "sendNote"]) byId(id).hidden = Boolean(APP_STORE_URL && GOOGLE_PLAY_URL);
+// In one of them already: "coming soon" names both stores, and would stand under a button that works
+if (APP_STORE_URL || GOOGLE_PLAY_URL) byId("soon").hidden = true;
 
 const KEY = "tapfix-lang"; // the terms and privacy pages read it too
 const known = (l) => (l && WORDS[l] ? l : null);
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }
-show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved) || known((navigator.language || "").slice(0, 2)) || "he");
+show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved)
+  // Search engines read with an English browser. For them this address is the Hebrew page, as it says it is
+  || (/bot|crawl|spider|Google-InspectionTool/i.test(navigator.userAgent) ? "he" : known((navigator.language || "").slice(0, 2))) || "he");
 byId("lang").addEventListener("change", (e) => {
   const lang = e.target.value;
   try { localStorage.setItem(KEY, lang); } catch { /* the address carries the choice */ }
