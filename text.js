@@ -1,4 +1,4 @@
-/* Terms, privacy, accessibility: shows one language. The apps open these pages with ?lang=<app language> */
+/* Terms, privacy, accessibility: shows one language, Hebrew when nothing was chosen. The apps open these pages with ?lang=<app language> */
 const LANGS = ["he", "ar", "en", "ru"], KEY = "tapfix-lang";
 function show(lang) {
   document.documentElement.lang = lang;
@@ -10,7 +10,7 @@ function show(lang) {
 }
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }
-show([new URLSearchParams(location.search).get("lang"), saved, (navigator.language || "").slice(0, 2)].find((l) => LANGS.includes(l)) || "he");
+show([new URLSearchParams(location.search).get("lang"), saved].find((l) => LANGS.includes(l)) || "he");
 document.getElementById("lang").addEventListener("change", (e) => { show(e.target.value); try { localStorage.setItem(KEY, e.target.value); } catch { /* the choice holds for this page */ } });
 // privacy#delete is the address both stores have for deleting data
 if (location.hash === "#delete") document.querySelector("main > :not([hidden]) [data-part=delete]")?.scrollIntoView();

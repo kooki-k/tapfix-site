@@ -209,9 +209,8 @@ const KEY = "tapfix-lang"; // the terms and privacy pages read it too
 const known = (l) => (l && WORDS[l] ? l : null);
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* a private window may refuse */ }
-show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved)
-  // Search engines read with an English browser. For them this address is the Hebrew page, as it says it is
-  || (/bot|crawl|spider|Google-InspectionTool/i.test(navigator.userAgent.replace(/cubot/gi, "")) ? "he" : known((navigator.language || "").slice(0, 2))) || "he");
+// Hebrew unless the address or an earlier choice says otherwise, whatever the language of the browser (Khalid, 31.12.2026)
+show(known(document.documentElement.dataset.page) || known(query.get("lang")) || known(saved) || "he");
 byId("lang").addEventListener("change", (e) => {
   const lang = e.target.value;
   try { localStorage.setItem(KEY, lang); } catch { /* the address carries the choice */ }
